@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+.idea/
+.vscode/
+/replication/rerun/
+/bp_osd/rerun/
+/bp_osd/bb
+/bp_osd/bb144.dat
+/replication/*.csv

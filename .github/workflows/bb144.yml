@@ -1,0 +1,52 @@
+name: BB144 experiments
+"on":
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Experiment to run after the smoke tests
+        type: choice
+        required: true
+        default: smoke
+        options:
+          - smoke
+          - replication
+          - bp
+          - bp-all
+          - all
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test Python and C++ experiments
+        run: python3 run.py test --cpp
+      - name: Reproduce Tables III and IV and compare heuristic variants
+        if: inputs.task == 'replication' || inputs.task == 'all'
+        run: python3 run.py reproduce
+      - name: Reproduce main BP experiments
+        if: inputs.task == 'bp'
+        run: python3 run.py bp
+      - name: Reproduce all BP experiments including timings
+        if: inputs.task == 'bp-all' || inputs.task == 'all'
+        run: python3 run.py bp --all
+      - name: Save generated tables and data
+        if: inputs.task != 'smoke'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bb144-results
+          if-no-files-found: error
+          path: |
+            replication/rerun/*.csv
+            bp_osd/rerun/*.csv
+            bp_osd/rerun/*.txt
+            bp_osd/rerun/*.dat

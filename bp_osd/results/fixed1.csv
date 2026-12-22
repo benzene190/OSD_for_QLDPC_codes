@@ -1,0 +1,5 @@
+order,w,classes,kept,both_correct,full_only,cert_only,both_wrong,top100_bound,plus100_lost,plus100_gain,plus100_vs_full_loss,plus100_vs_full_gain,eval6full,rescued_of_full_only
+1,0,1067,1746,1,0,0,0,0,0,0,0,0,1,0
+1,1,1067,1746,144,0,0,0,0,0,0,0,0,2598,0
+1,2,1067,1746,10296,0,0,0,0,0,0,0,0,3602390,0
+1,3,1067,1746,430514,1342,161,55327,548,100,1241,133,93,525599811,1216

@@ -1,0 +1,4 @@
+seed,n,list,wrong,B_wrong_list_right,B_right_list_wrong,exact_McNemar_p
+7777,5000,B,537,0,0,1
+7777,5000,E_approx,541,37,41,0.7343420330298468
+7777,5000,E2_approx,556,30,49,0.042165443994951105

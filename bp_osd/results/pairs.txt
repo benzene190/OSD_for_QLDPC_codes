@@ -1,0 +1,3 @@
+number of physical pairs scoring at least as high as truth, instances
+1 9864
+3 432
